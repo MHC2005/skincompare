@@ -1,0 +1,21 @@
+version: "3.9"
+services:
+  backend:
+    build: ./backend
+    env_file:
+      - ./backend/.env
+    environment:
+      - FLASK_ENV=development
+      - CORS_ORIGINS=http://localhost:5173
+      - DEFAULT_CURRENCY=USD
+      - MARKETS_ENABLED=mock_a,mock_b,mock_c
+    ports:
+      - "8000:8000"
+  frontend:
+    build: ./frontend
+    environment:
+      - VITE_API_BASE=http://localhost:8000/api
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
