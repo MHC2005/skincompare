@@ -1,11 +1,12 @@
 # Build stage
 FROM node:20-alpine AS build
 WORKDIR /app
-COPY package.json pnpm-lock.yaml* ./
-RUN corepack enable && corepack prepare pnpm@9.7.1 --activate
-RUN pnpm i --frozen-lockfile || pnpm i
+
+COPY package.json package-lock.json* ./
+RUN npm ci || npm i
+
 COPY . .
-RUN pnpm build
+RUN npm run build
 
 # Runtime stage
 FROM node:20-alpine
